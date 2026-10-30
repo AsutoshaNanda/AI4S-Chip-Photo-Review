@@ -6,6 +6,8 @@ This repository contains the code, saved results and research records for one co
 |---|---|
 | Technical report | [Kaggle writeup](https://www.kaggle.com/competitions/ai-4-s-open-innovation-artificial-intelligence-for-life-scien/writeups/breaking-the-frame-seeing-more-in-every-chip). The report text is also in `Research_and_Experiments/Writeup/kaggle_writeup.md`. |
 | Demo video | [YouTube video](https://youtu.be/HXp1MqyvRRE), 4 minutes 34 seconds. The file is `Research_and_Experiments/Writeup/Video/AI4S_Demo.mp4`. |
+| Final-round slides | `Final_Presentation/Team_Striker_Breaking_the_Frame_Slides.pptx`. A PDF copy is in the same folder. |
+| Final-round recorded presentation | `Final_Presentation/Team_Striker_Breaking_the_Frame_Presentation.mp4`, 4 minutes 48 seconds. The captions and the timestamps are in the same folder. |
 | Tool entry point | `code/inference.py` |
 | Map from each experiment to its saved records | `Research_and_Experiments/Writeup/source_map.md` |
 
@@ -58,6 +60,7 @@ AUC measures ranking quality. An AUC of 0.850 does not mean 85% accuracy. The me
 | `code/cloud` | Helper scripts for Modal cloud jobs. |
 | `code/logs` | Job logs. |
 | `code/demo` | Example outputs from one recorded run. Read `code/demo/NOTES.md`. |
+| `Final_Presentation` | The final-round slides, the recorded presentation, its captions and its timestamps. |
 | `Research_and_Experiments` | Research records, evidence files, the report, figures and the video. |
 | `Resources` | Planning notes about the competition. |
 

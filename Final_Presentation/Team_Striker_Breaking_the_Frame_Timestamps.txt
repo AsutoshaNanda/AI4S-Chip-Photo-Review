@@ -1,0 +1,11 @@
+Breaking the Frame - Team Striker - Its_Asup (Asutosha Nanda)
+Final pre-recorded presentation (4:48)
+
+Timestamps
+0:00 1. The problem and the user
+0:33 2. Method: whole photo plus 9 tiles
+1:21 3. Data and the reserved test
+2:07 4. Main result
+3:12 5. The tool works today
+3:45 6. When not to trust the tool
+4:26 7. What is shown, what comes next

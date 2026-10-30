@@ -1,0 +1,196 @@
+1
+00:00:00,000 --> 00:00:06,266
+Hello, I am Asutosha Nanda, Kaggle name Its_Asup, from Team Striker.
+
+2
+00:00:06,266 --> 00:00:12,660
+An organ-on-a-chip is a small device that keeps living cells under controlled conditions.
+
+3
+00:00:12,660 --> 00:00:18,326
+Before a chip goes into a test, researchers check microscope photos of the sample,
+
+4
+00:00:18,326 --> 00:00:22,126
+because a missed poor sample can weaken the experiment.
+
+5
+00:00:22,126 --> 00:00:24,019
+My tool, Breaking the Frame,
+
+6
+00:00:24,019 --> 00:00:29,360
+puts the photos most likely to show poor samples at the top of the review list.
+
+7
+00:00:29,360 --> 00:00:33,228
+The researcher still makes every decision.
+
+8
+00:00:33,228 --> 00:00:39,326
+The tool looks at the whole photo and at 9 tiles in a 3 by 3 grid.
+
+9
+00:00:39,326 --> 00:00:45,984
+DINOv2, a large public image model with fixed weights, turns each view into numbers.
+
+10
+00:00:45,984 --> 00:00:52,666
+A small logistic-regression scorer uses the whole photo, the tile average and the strongest tile.
+
+11
+00:00:52,666 --> 00:00:58,029
+Tiles help because a small local problem can disappear in a whole-photo summary,
+
+12
+00:00:58,029 --> 00:01:00,308
+while the strongest tile keeps it.
+
+13
+00:01:00,308 --> 00:01:10,302
+In development, retraining the last block scored lower, 0.819 against 0.843, so I kept the weights fixed.
+
+14
+00:01:10,302 --> 00:01:14,056
+I did not invent DINOv2 or tiling.
+
+15
+00:01:14,056 --> 00:01:21,284
+My contribution is a tested review design, chosen by a rule that I fixed before the final test.
+
+16
+00:01:21,284 --> 00:01:29,878
+The data is a public set of 3,072 chip photos of 6 cell types, rated good or poor by experts.
+
+17
+00:01:29,878 --> 00:01:35,528
+I used 2,397 photos to develop the method.
+
+18
+00:01:35,528 --> 00:01:41,418
+I kept 675 photos from 13 dates that never appear in development,
+
+19
+00:01:41,418 --> 00:01:45,858
+and I opened them once, after I fixed the method.
+
+20
+00:01:45,858 --> 00:01:55,180
+Also, 3 portrait photos went to manual review, so both methods were compared on the same 672 photos.
+
+21
+00:01:55,180 --> 00:02:01,334
+No final date was seen in development, so exact date memory cannot help.
+
+22
+00:02:01,334 --> 00:02:07,338
+Nearby dates may share cultures, so I do not claim separate cultures.
+
+23
+00:02:07,338 --> 00:02:15,044
+AUC is a ranking score: 0.5 is random order, and 1 is perfect order.
+
+24
+00:02:15,044 --> 00:02:22,974
+The whole photo scored 0.810, and the whole photo plus tiles scored 0.850.
+
+25
+00:02:22,974 --> 00:02:33,712
+The gain is 0.040, and its 95 percent range, 0.015 to 0.067, stays above zero.
+
+26
+00:02:33,712 --> 00:02:39,410
+Only the tiles differ: same photos, same frozen model, same scorer.
+
+27
+00:02:39,410 --> 00:02:46,548
+The gain is modest but consistent: tiles improved or matched the whole photo in all 6 cell types.
+
+28
+00:02:46,548 --> 00:02:56,038
+In a check after the report, inside single final dates, tiles still scored 0.849 against 0.783.
+
+29
+00:02:56,038 --> 00:02:58,721
+In a simulation from the saved scores,
+
+30
+00:02:58,721 --> 00:03:03,875
+the top 30 percent of the tile list holds 60 percent of the poor samples,
+
+31
+00:03:03,875 --> 00:03:08,888
+against 55 percent for the whole photo and 30 percent for random order.
+
+32
+00:03:08,888 --> 00:03:12,372
+I did not time real reviewers.
+
+33
+00:03:12,372 --> 00:03:15,062
+The tool works today.
+
+34
+00:03:15,062 --> 00:03:21,264
+This is saved output from a fresh install on an ordinary Kaggle CPU.
+
+35
+00:03:21,264 --> 00:03:24,178
+17 photos went in.
+
+36
+00:03:24,178 --> 00:03:30,692
+12 got a score, and 5 photos in unsupported formats went to manual review.
+
+37
+00:03:30,692 --> 00:03:38,958
+In this small demo, all 6 poor samples came before all 6 good ones, but this is only an illustration.
+
+38
+00:03:38,958 --> 00:03:45,346
+The code and the saved scorer are public, and the tool needs no paid service.
+
+39
+00:03:45,346 --> 00:03:49,356
+Here is where you should not trust the tool.
+
+40
+00:03:49,356 --> 00:03:58,342
+Small photos failed in development: tiles scored 0.537, below the whole photo at 0.741.
+
+41
+00:03:58,342 --> 00:04:04,688
+So small photos and unknown formats get no score, and they go to a person.
+
+42
+00:04:04,688 --> 00:04:10,506
+Heat maps failed a removal check, so I do not use them as explanations.
+
+43
+00:04:10,506 --> 00:04:19,420
+With a whole cell type held out in development, tiles still helped, 0.799 against 0.756.
+
+44
+00:04:19,420 --> 00:04:26,816
+But I have not tested another lab, other chip types such as neural chips, or real time saved.
+
+45
+00:04:26,816 --> 00:04:33,238
+To sum up: local tiles gave a modest but consistent ranking gain on reserved photos,
+
+46
+00:04:33,238 --> 00:04:36,106
+inside a working tool with clear limits.
+
+47
+00:04:36,106 --> 00:04:40,182
+Next, I want to test the fixed model with a partner lab,
+
+48
+00:04:40,182 --> 00:04:45,860
+run a timed study with real reviewers, and find a tested fix for small photos.
+
+49
+00:04:45,860 --> 00:04:48,432
+Thank you.
+
