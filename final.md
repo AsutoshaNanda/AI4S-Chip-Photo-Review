@@ -1,6 +1,6 @@
 # Final summary: Breaking the Frame (AI4S Open Innovation, Kaggle)
 
-This file answers common interview questions about this project in plain English. The facts come from the files in this repo. A line that uses a different source says so.
+This file explains the whole project in plain English: what it does, how it works, what I tried, and what the results are. The facts come from the files in this repo. A line that uses a different source says so.
 
 ## 1. Summary
 
