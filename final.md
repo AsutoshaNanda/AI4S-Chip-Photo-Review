@@ -8,7 +8,7 @@ This file explains the whole project in plain English: what it does, how it work
 - **Problem:** Labs grow small tissue samples on "organ-on-a-chip" devices and take microscope photos of them. A person must find the poor-quality samples, and this takes time.
 - **What I built:** A review aid. It sorts the photos so that the likely poor samples come first. A person makes the final decision.
 - **Main result:** Ranking score (AUC) 0.850 on 672 locked final photos. The whole photo alone gave 0.810.
-- **Competition result:** I reached the final round. In the selection round I was rank 7 (tied) of 20 finalists, with 86.50 of 100 points.
+- **Competition result:** I reached the final round. In the selection round I was rank 7 (tied) of 20 finalists, with 86.50 of 100 points. In the final round (30 Oct 2026) I did not win 1 of the 3 prizes.
 
 ## Words used in this file
 
@@ -135,8 +135,9 @@ The 1st row means: a grey photo in the large supported format, scored automatica
 | Nucleus outline score (F1 at 0.75) | 0.855 to 0.901 | 50 final images |
 | Droplet control simulator, mean size error | 1.333 um vs 1.946 and 2.062 for 2 rule controllers | Simulation only |
 | Selection round | Rank 7 (tied) of 20 finalists, 86.50 / 100 | Kaggle overview page, saved in my research notes |
+| Final round (30 Oct 2026) | No prize. Only the top 3 teams won prizes. | [Kaggle writeups page](https://www.kaggle.com/competitions/ai-4-s-open-innovation-artificial-intelligence-for-life-scien/writeups), read on 2 Nov 2026 |
 
-Among the finalists, "Breaking the Frame" was the highest-ranked tool that reviews chip photos only.
+In the selection round, "Breaking the Frame" was the highest-ranked finalist tool that reviews chip photos only.
 
 ## 11. Lessons learned
 
